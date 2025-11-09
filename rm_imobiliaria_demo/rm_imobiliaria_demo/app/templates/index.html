@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RM Imobiliária - Gerador de Orçamento</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Gerador de Orçamento - RM Imobiliária</h1>
+    <form action="/gerar" method="post">
+      <label>Tipo de imóvel
+        <select name="tipo" id="tipo" onchange="onTipoChange()">
+          <option value="apartamento">Apartamento</option>
+          <option value="casa">Casa</option>
+          <option value="estudio">Estúdio</option>
+        </select>
+      </label>
+
+      <label id="quartos_label">Quartos
+        <select name="quartos">
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select>
+      </label>
+
+      <label>Vaga de garagem
+        <input type="checkbox" name="vaga">
+      </label>
+
+      <fieldset id="estudio_opts" style="display:none;">
+        <label>
+          Incluir 2 vagas (R$250)
+          <input type="checkbox" name="est_vagas_base">
+        </label>
+        <label>
+          Vagas extras (R$60 cada)
+          <input type="number" name="est_vagas_extras" min="0" value="0">
+        </label>
+      </fieldset>
+
+      <label>
+        Possui crianças?
+        <input type="checkbox" name="criancas" checked>
+      </label>
+
+      <label>Parcelas do contrato (1-5)
+        <input type="number" name="parcelas" min="1" max="5" value="1">
+      </label>
+
+      <button type="submit">Gerar Orçamento (baixar CSV)</button>
+    </form>
+  </main>
+
+  <script>
+    function onTipoChange(){
+      const tipo = document.getElementById('tipo').value;
+      const estudio = document.getElementById('estudio_opts');
+      const quartos = document.getElementById('quartos_label');
+      if(tipo === 'estudio'){
+        estudio.style.display = 'block';
+        quartos.style.display = 'none';
+      } else {
+        estudio.style.display = 'none';
+        quartos.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
